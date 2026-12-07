@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#101d31">
+  <title>Modération privée — Mediapopulaire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="moderation.css">
+  <script src="supabase-config.js"></script>
+  <script defer src="moderation.js"></script>
+</head>
+<body class="moderation-page">
+  <header class="site-header moderation-header"><a class="brand" href="index.html"><span class="brand-mark">mp<span>.</span></span><span class="brand-name">media<span>populaire</span></span></a><span class="private-label"><i></i> ESPACE DE MODÉRATION PRIVÉ</span></header>
+  <main class="moderation-wrap">
+    <div class="moderation-heading"><p class="eyebrow">VÉRIFICATION ÉDITORIALE</p><h1>Une proposition<br><em>à examiner.</em></h1><p>Cette page est accessible uniquement avec le lien privé reçu par e-mail. L'article ne sera publié qu'après une décision explicite.</p></div>
+    <div id="moderationStatus" class="moderation-status" role="status" aria-live="polite">Vérification du lien privé…</div>
+    <article id="moderationArticle" class="moderation-article" hidden>
+      <div id="moderationImage" class="moderation-image" hidden></div>
+      <div class="moderation-article-body">
+        <div class="moderation-meta" id="moderationMeta"></div><div class="moderation-alert" id="moderationAlert" hidden></div>
+        <h2 id="moderationTitle"></h2>
+        <p id="moderationExcerpt" class="moderation-excerpt"></p>
+        <div id="moderationText" class="moderation-text"></div>
+        <div class="moderation-source" id="moderationSource"></div>
+        <div class="moderation-author" id="moderationAuthor"></div>
+      </div>
+    </article>
+    <section class="decision-panel" id="decisionPanel" hidden>
+      <div><p class="eyebrow">VOTRE DÉCISION</p><h2>Que faire de cette proposition ?</h2><p>Vérifiez les faits, les sources, le contexte des citations et le respect des personnes avant de décider.</p></div>
+      <div class="decision-actions"><button id="rejectButton" class="decision-button decision-reject" type="button">Refuser la publication <span>×</span></button><button id="approveButton" class="decision-button decision-approve" type="button">Approuver et publier <span>✓</span></button></div>
+      <p class="decision-footnote">La décision est définitive pour ce lien. Il ne pourra être utilisé qu'une seule fois.</p>
+    </section>
+    <section id="decisionDone" class="decision-done" hidden></section>
+  </main>
+  <footer class="moderation-footer">MEDIAPOPULAIRE · ESPACE RÉSERVÉ À LA MODÉRATION</footer>
+</body>
+</html>

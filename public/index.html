@@ -1,1 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mediapopulaire — des articles proposés par tous, vérifiés avant publication.">
+  <meta name="theme-color" content="#101d31">
+  <title>Mediapopulaire — L'actualité, à hauteur de voix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="supabase-config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="topline"><span>INFORMER · COMPRENDRE · DÉBATTRE</span><span class="topline-right">Les articles sont vérifiés avant leur publication</span></div>
+  <header class="site-header">
+    <a class="brand" href="#accueil" aria-label="Mediapopulaire, accueil">
+      <span class="brand-mark">mp<span>.</span></span>
+      <span class="brand-name">media<span>populaire</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#articles">Les articles</a>
+      <a href="#mission">Notre démarche</a>
+      <a class="nav-submit" href="#proposer">Proposer un article <span>↗</span></a>
+    </nav>
+  </header>
 
+  <main id="accueil">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> LE MÉDIA PARTICIPATIF</p>
+        <h1>L'actualité,<br>à <em>hauteur</em> de voix.</h1>
+        <p class="hero-lede">Des sujets qui comptent, des regards qui se croisent. Proposez un article, partagez une information, ouvrez le débat.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#articles">Explorer les articles <span>→</span></a>
+          <a class="text-link" href="#mission">Comment ça marche ? <span>↗</span></a>
+        </div>
+        <div class="hero-note"><span class="note-icon">✓</span><span>Chaque proposition est relue avant d'être mise en ligne.</span></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration éditoriale">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-paper paper-back"></div>
+        <div class="art-paper paper-front">
+          <div class="paper-kicker">LE REGARD DU JOUR</div>
+          <div class="paper-rule"></div>
+          <div class="paper-title">Faire place<br>à toutes les<br><i>voix.</i></div>
+          <div class="paper-lines"><i></i><i></i><i></i></div>
+          <div class="paper-stamp">MP<br><small>ÉDITION<br>OUVERTE</small></div>
+        </div>
+        <div class="art-spark spark-a">✳</div><div class="art-spark spark-b">✳</div>
+        <div class="art-caption">UNE PLATEFORME<br>OUVERTE À TOUS</div>
+      </div>
+      <div class="hero-bottomline"><span>01 — L'INFO PARTAGÉE</span><span>FAITES ENTENDRE VOTRE POINT DE VUE <b>↓</b></span></div>
+    </section>
+
+    <section class="ticker" aria-label="Principes éditoriaux"><div class="ticker-track"><span>DES FAITS, PAS DES RUMEURS</span><b>✳</b><span>LE RESPECT AVANT TOUT</span><b>✳</b><span>DES SOURCES POUR COMPRENDRE</span><b>✳</b><span>DES FAITS, PAS DES RUMEURS</span><b>✳</b><span>LE RESPECT AVANT TOUT</span><b>✳</b><span>DES SOURCES POUR COMPRENDRE</span></div></section>
+
+    <section class="articles-section section-wrap" id="articles">
+      <div class="section-heading">
+        <div><p class="eyebrow">LE FIL PARTICIPATIF</p><h2>À lire <em>maintenant.</em></h2></div>
+        <p class="section-intro">Des articles proposés par la communauté et validés par la rédaction.</p>
+      </div>
+      <div class="feed-tools">
+        <div class="category-list" id="categoryFilters" aria-label="Filtrer par rubrique">
+          <button class="chip is-active" data-category="Toutes">Tout voir</button>
+          <button class="chip" data-category="Société">Société</button>
+          <button class="chip" data-category="Environnement">Environnement</button>
+          <button class="chip" data-category="Culture">Culture</button>
+          <button class="chip" data-category="Sciences">Sciences</button>
+          <button class="chip" data-category="International">International</button>
+        </div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Rechercher un sujet…" aria-label="Rechercher un article"></label>
+      </div>
+      <div id="demoNotice" class="demo-notice" hidden>APERÇU — Les exemples ci-dessous sont fictifs. Configurez Supabase pour afficher les articles publiés.</div>
+      <div class="article-grid" id="articleGrid" aria-live="polite">
+        <div class="loading-state">Chargement des articles<span class="loading-dots">···</span></div>
+      </div>
+      <div class="empty-state" id="emptyState" hidden><span>✳</span><h3>Aucun article trouvé</h3><p>Essayez un autre mot-clé ou une autre rubrique.</p></div>
+    </section>
+
+    <section class="mission-section" id="mission">
+      <div class="section-wrap mission-inner">
+        <div class="mission-stamp">MP<span>✳</span></div>
+        <div class="mission-copy"><p class="eyebrow eyebrow-light">UNE AUTRE FAÇON DE S'INFORMER</p><h2>La parole est ouverte.<br><em>Le respect aussi.</em></h2><p>Mediapopulaire donne de la visibilité aux sujets qui méritent d'être partagés. Ici, chacun peut proposer un article. Chaque publication est ensuite examinée pour vérifier sa qualité, ses sources et le respect des personnes.</p></div>
+        <div class="mission-points"><div><b>01</b><span>Vous proposez<br>un article.</span></div><div><b>02</b><span>La rédaction<br>le vérifie.</span></div><div><b>03</b><span>Il est publié<br>après validation.</span></div></div>
+      </div>
+    </section>
+
+    <section class="submit-section section-wrap" id="proposer">
+      <div class="submit-heading"><p class="eyebrow">À VOUS DE JOUER</p><h2>Une info à partager ?<br><em>On vous lit.</em></h2><p>Proposez votre article en quelques minutes. Ajoutez vos sources et, si nécessaire, les images qui aident à comprendre le sujet.</p><div class="privacy-note"><span>↗</span><span>Votre proposition est envoyée à la modération privée. Elle ne sera jamais visible publiquement sans validation.</span></div></div>
+      <form class="article-form" id="articleForm" novalidate>
+        <div class="form-topline"><span>FORMULAIRE DE CONTRIBUTION</span><span>TOUS LES CHAMPS * SONT OBLIGATOIRES</span></div>
+        <div class="form-row"><label class="field">Titre de l'article *<input name="title" maxlength="120" required placeholder="Un titre clair et informatif"></label><label class="field field-small">Rubrique *<select name="category" required><option value="">Choisir</option><option>Société</option><option>Environnement</option><option>Culture</option><option>Sciences</option><option>International</option><option>Économie</option><option>Sport</option></select></label></div>
+        <label class="field">Résumé *<textarea name="excerpt" rows="2" maxlength="320" required placeholder="En quelques phrases, de quoi parle votre article ?"></textarea><small>320 caractères maximum</small></label>
+        <label class="field">Votre article *<textarea name="body" rows="8" maxlength="20000" required placeholder="Racontez, expliquez, donnez du contexte…"></textarea><small>20 000 caractères maximum. Les paragraphes seront conservés.</small></label>
+        <div class="form-row"><label class="field">Votre nom ou pseudo<input name="author_name" maxlength="60" placeholder="Facultatif"></label><label class="field">Lien d'une image (HTTPS)<input name="image_url" type="url" placeholder="https://…"></label></div>
+        <label class="field">Texte alternatif de l'image<input name="image_alt" maxlength="180" placeholder="Décrivez brièvement l'image (accessibilité)"></label>
+        <div class="source-panel"><div class="source-panel-title"><span class="source-icon">⌁</span><div><b>Vos sources</b><p>Un lien ou le nom du média qui permet de vérifier l'information.</p></div></div><div class="form-row"><label class="field">Lien de la source<input name="source_url" type="url" placeholder="https://…"></label><label class="field">Nom du média / de la source<input name="source_name" maxlength="140" placeholder="Ex. : France Info, rapport…"></label></div><label class="check-field"><input type="checkbox" name="quoted_context"><span>Je cite un terme potentiellement discriminatoire dans le cadre d'une source ou d'un propos rapporté, et non pour viser une personne ou un groupe.</span></label><p class="source-help">Une citation sensible doit être accompagnée d'une source identifiable. Elle sera toujours examinée manuellement avant toute publication.</p></div>
+        <div class="honeypot" aria-hidden="true"><label>Ne pas remplir<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="check-field consent-field"><input type="checkbox" name="consent" required><span>Je confirme que cet article ne contient pas de contenu illégal, de menace ou d'appel à la haine, et que les sources et images utilisées peuvent être partagées. *</span></label>
+        <button class="button button-submit" type="submit"><span>Envoyer pour vérification</span><b>→</b></button>
+        <p class="form-footnote">En envoyant ce formulaire, vous acceptez que votre proposition soit examinée par l'équipe de Mediapopulaire. L'envoi ne garantit pas sa publication.</p>
+        <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-main"><a class="brand brand-footer" href="#accueil"><span class="brand-mark">mp<span>.</span></span><span class="brand-name">media<span>populaire</span></span></a><p>Les idées circulent mieux<br>quand le respect les accompagne.</p><a class="footer-top" href="#accueil">Retour en haut ↑</a></div><div class="footer-bottom"><span>© <span id="year"></span> MEDIAPOPULAIRE</span><span>UNE PLATEFORME PARTICIPATIVE · MODÉRATION HUMAINE</span><a href="#proposer" class="footer-contact">Nous contacter</a></div></footer>
+
+  <dialog class="article-dialog" id="articleDialog" aria-labelledby="dialogTitle"><button class="dialog-close" id="dialogClose" aria-label="Fermer">×</button><div id="dialogContent"></div></dialog>
+</body>
+</html>
